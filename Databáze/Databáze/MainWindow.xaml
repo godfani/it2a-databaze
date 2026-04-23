@@ -1,0 +1,93 @@
+﻿<Window x:Class="Databáze.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Databáze"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <DataGrid x:Name="dgKnihy"
+          Grid.Column="0"
+          Margin="0,0,226,0"
+          AutoGenerateColumns="False"
+          CanUserAddRows="False"
+          IsReadOnly="True"
+          SelectionMode="Single"
+          SelectionUnit="FullRow">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Název" Binding="{Binding Nazev}" Width="*"/>
+                <DataGridTextColumn Header="Značka" Binding="{Binding Znacka}" Width="*"/>
+                <DataGridTextColumn Header="Model" Binding="{Binding Model}" Width="80"/>
+                <DataGridTextColumn Header="Typ" Binding="{Binding Typ}" Width="120"/>
+                <DataGridTextColumn Header="Cena" Binding="{Binding Cena}" Width="60"/>
+                <DataGridCheckBoxColumn Header="Dostupná" Binding="{Binding JeDostupna}" Width="90"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Label Content="Evidence kopaček" HorizontalAlignment="Left" Margin="606,10,0,0" VerticalAlignment="Top" FontSize="17px"/>
+
+        <Label Content="Název:" HorizontalAlignment="Left" Margin="579,49,0,0" VerticalAlignment="Top" Height="23" Width="41" FontSize="10px"/>
+        <TextBox x:Name="tbNazev" HorizontalAlignment="Left" Margin="585,67,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="205"/>
+
+        <TextBox x:Name="tbZnacka" HorizontalAlignment="Left" Margin="585,104,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="205"/>
+
+        <TextBox x:Name="tbModel" HorizontalAlignment="Left" Margin="585,141,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="205"/>
+
+        <Label Content="Model:" HorizontalAlignment="Left" Margin="579,122,0,0" VerticalAlignment="Top" Height="23" Width="41" FontSize="10px"/>
+        <Label Content="Značka:" HorizontalAlignment="Left" Margin="579,85,0,0" VerticalAlignment="Top" Height="23" Width="41" FontSize="10px"/>
+
+        <TextBox x:Name="tbTyp" HorizontalAlignment="Left" Margin="585,179,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="205"/>
+        <Label Content="Typ:" HorizontalAlignment="Left" Margin="579,159,0,0" VerticalAlignment="Top" Height="23" Width="41" FontSize="10px"/>
+
+        <TextBox x:Name="tbCena" HorizontalAlignment="Left" Margin="585,217,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="205"/>
+        <Label Content="Cena:" HorizontalAlignment="Left" Margin="579,197,0,0" VerticalAlignment="Top" Height="23" Width="41" FontSize="10px"/>
+
+        <!-- BUTTONY OPRAVENÉ -->
+        <Button Content="Přidat do databáze"
+                HorizontalAlignment="Left"
+                Margin="610,283,0,0"
+                VerticalAlignment="Top"
+                RenderTransformOrigin="0.713,0.641"
+                Width="154"
+                Click="Button_Pridat"/>
+
+        <Button Content="Načíst do formuláře"
+                HorizontalAlignment="Left"
+                Margin="610,308,0,0"
+                VerticalAlignment="Top"
+                RenderTransformOrigin="0.713,0.641"
+                Width="154"
+                Click="Button_Nacist_do_formulare"/>
+
+        <Button Content="Vyčistit formulář"
+                HorizontalAlignment="Left"
+                Margin="610,333,0,0"
+                VerticalAlignment="Top"
+                RenderTransformOrigin="0.713,0.641"
+                Width="154"
+                Click="Button_vycistit"/>
+
+        <Button Content="Upravit vybrané kopačky"
+                HorizontalAlignment="Left"
+                Margin="610,358,0,0"
+                VerticalAlignment="Top"
+                RenderTransformOrigin="0.713,0.641"
+                Width="154"
+                Click="Button_Upravit_Click"/>
+
+        <Button Content="Smazat z databáze"
+                HorizontalAlignment="Left"
+                Margin="610,383,0,0"
+                VerticalAlignment="Top"
+                RenderTransformOrigin="0.713,0.641"
+                Width="154"
+                Click="Button_Smazat"/>
+
+        <CheckBox x:Name="cbDostupna"
+                  Content="Aktuálně vlastním"
+                  HorizontalAlignment="Left"
+                  Margin="585,240,0,0"
+                  VerticalAlignment="Top"/>
+    </Grid>
+</Window>
